@@ -1,107 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accueil</title>
+    <link rel="stylesheet" href="styles/accueil.css">
 </head>
+
 <body>
-    <!-- <nav>
-        <ul>
-            <li>formations</li>
-            <li>panier</li>
-            <li>à propos</li>
-            <li>evenements</li>
-        </ul>
-    </nav> -->
 
-<!-- <table border="0">
-<tr>
-        <td width="10%">
-<img src="Screenshot 2025-10-27 115514.png" alt="Logo" width="100" height="100">
-</td>
+    <nav>
+        <div class="logo">
+            <img src="assets/img/logo.png" alt="Logo du site">
+        </div>
+        <ul class="menu">
+             <li><a href="accueil.html">accueil</a></li>
+            <li><a href="formations.html">Formations</a></li>
+            <li><a href="événements.html">Événements</a></li>
+            <li><a href="FAQ.html">FAQ</a></li>
+             <li><a href="paiement.html">paiement</a></li>
+            <li><a href="panier.html">Panier</a></li>
+        </ul>
+        <div class="register">
+            <ul>
+                <li><a href="signup.html">Sign up</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
     
-    <td width="10%">
-<a href="accueil.html">Accueil</a>
-</td>
-<td width="10%" >
-<a href="événements.html">Événements</a>
-</td>
-<td width="10%">
-<a href="FAQ.html">FAQ</a>
-</td>
-<td width="10%">
-<a href="formations.html">Formations</a>
-</td>
-<td width="10%">
-<a href="login.html">Login</a>
-</td>
-<td width="10%">
-<a href="paiement.html">Paiement</a>
-</td>
-<td width="10%">
-<a href="panier.html">panier</a>
-</td>
+    <header class="hero">
+        <div class="hero-text">
+            <h1>Bienvenue sur notre plateforme de formation !</h1>
+            <p>Découvrez nos cours les plus suivis dans divers domaines : développement web, 
+                marketing digital, gestion de projet, et bien plus encore.</p>
+        </div>
+        <img src="assets/img/illustration-mini-home-formation--jpg-8099.jpg" alt="Illustration formation" class="hero-img">
+    </header>
 
-</tr>
-</table> -->
+    <!-- ====== Formations Populaires ====== -->
+    <section class="formations">
+        <h1>Nos Formations Populaires :</h1>
 
-<nav>
-    <div class="logo"></div>
-    <ul>
-        <li>Formations</li>
-        <li>Evenements</li>
-        <li>FAQ</li>
-        <li>Panier</li>
-    </ul>
-    <div class="register">
-        <ul>
-            <li>Sign up</li>
-            <li>Login</li>
-        </ul>
-    </div>
-</nav>
+        <div class="formation-card">
+            <img src="assets/img/html.jpg" alt="Formation HTML CSS">
+            <div class="formation-content">
+                <h2>Formation HTML & CSS</h2>
+                <p>→ Apprenez à créer des sites web modernes et responsives.</p>
+                <a href="formations.html" class="btn">Voir la formation</a>
+            </div>
+        </div>
 
+        <div class="formation-card">
+            <img src="assets/img/java.png" alt="Formation JavaScript">
+            <div class="formation-content">
+                <h2>Formation JavaScript</h2>
+                <p>→ Maîtrisez le langage du web pour ajouter des interactions dynamiques.</p>
+                <a href="formations.html" class="btn">Voir la formation</a>
+            </div>
+        </div>
+    </section>
 
-    <h1>Bienvenue sur notre plateforme de formation!</h1>
-    <p>Découvrez nos cours les plus suivis dans divers domaines : développement web, 
-        marketing digital, gestion de projet, et bien plus.</p>
+    
+    <section class="evenements">
+        <h1>Nos prochains événements</h1>
+        <p>Participez à nos webinaires et ateliers pratiques animés par des experts.</p>
+        <a href="evenements.html" class="btn">Voir les événements</a>
+        <img src="assets/img/evenement.jfif" alt="Événement" class="event-img">
+    </section>
 
-    <div>
-    <h1>Nos Formations Populaires:</h1>
-    <div>
-        <h2>Formation HTML & CSS</h2>
-        <p>→ Apprenez à créer des sites web modernes et responsives.</p>
-        <p>→ Bouton / lien : Voir la formation</p>
-    </div>
+    <section class="discover">
+        <h4>Need more ?</h4>
+        <a href="formations.html" class="btn">Découvrir nos formations</a>
+    </section>
 
-    <div>
-        <h2>Formation JavaScript</h2>
-        <p>→ Maîtrisez le langage du web pour ajouter des interactions dynamiques.</p>
-        <p>→ Bouton / lien : Voir la formation</p>
-    </div>
-
-    </div>
-
-    <div>
-        <h1>Nos prochains evenements</h1>
-        <p>Participez à nos webinaires et ateliers pratiques animés par des experts.
-→ Lien : Voir les événements</p>
-    </div>
-<h4>need more?</h4>>
-<a href="formations.html">decouvrer nos formations</a>
-    <div>
+    
+    <section class="why-us">
         <h1>Pourquoi nous ?!</h1>
-        <p>Formateurs certifiés et expérimentés</p>
-        <p>Contenus régulièrement mis à jour</p>
-        <p>Accès à vie aux cours achetés</p>
-        <p>Support en ligne 24h/24</p>
-    </div>
+        <ul>
+            <li>✅ Formateurs certifiés et expérimentés</li>
+            <li>✅ Contenus régulièrement mis à jour</li>
+            <li>✅ Accès à vie aux cours achetés</li>
+            <li>✅ Support en ligne 24h/24</li>
+        </ul>
+        <img src="assets/img/notreequipe.jfif" alt="Notre équipe" class="why-img">
+    </section>
 
+    
     <footer>
-        © 2025 Mon Site de Formation. Tous droits réservés.
-Liens : À propos | FAQ | Blog | Connexion
+        © 2025 Mon Site de Formation. Tous droits réservés.  
+        <div class="footer-links">
+            <a href="#">À propos</a> | 
+            <a href="FAQ.html">FAQ</a> | 
+            <a href="#">Blog</a> | 
+            <a href="login.html">Connexion</a>
+        </div>
     </footer>
-
 </body>
 </html>
+

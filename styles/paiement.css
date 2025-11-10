@@ -1,0 +1,137 @@
+/* ====== Style global ====== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #213e69;
+    line-height: 1.6;
+}
+
+
+nav {
+    background-color: #213e69;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 60px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+nav .logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffd700;
+}
+h1 {
+    text-align: center;
+    margin-top: 40px;
+    color: #213e69;
+    font-size: 2em;
+}
+
+/* ====== Formulaire de paiement ====== */
+dev {
+    display: block;
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #f6f8fc;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #213e69;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d0d7e2;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #213e69;
+    box-shadow: 0 0 5px rgba(33, 62, 105, 0.4);
+}
+
+/* ====== Bouton de paiement ====== */
+input[type="submit"] {
+    width: 100%;
+    background-color: #213e69;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #1a2e53;
+}
+
+/* ====== Lien vers le panier ====== */
+a {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+    color: #213e69;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #162b4a;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 700px) {
+    dev {
+        width: 90%;
+        padding: 25px;
+    }
+
+    table td {
+        display: block;
+        padding: 8px;
+    }
+}
+
+

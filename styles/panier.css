@@ -1,0 +1,131 @@
+/* ====== Style global ====== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff;
+    color: #213e69;
+    margin: 0;
+    padding: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/white-wall.png');
+    background-size: cover;
+}
+
+/* ====== Barre de navigation ====== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #213e69;
+    padding: 10px 40px;
+}
+
+nav .logo img {
+    height: 50px;
+}
+
+nav .menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav .menu li {
+    margin: 0 15px;
+}
+
+nav .menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav .menu a:hover {
+    color: #ffcc00;
+}
+
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 2em;
+    color: #213e69;
+}
+
+h4 {
+    text-align: center;
+    font-weight: 400;
+}
+
+table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    box-shadow: 0 0 10px rgba(33, 62, 105, 0.2);
+    background-color: #f8f9fb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+}
+
+th {
+    background-color: #213e69;
+    color: #ffffff;
+}
+
+tr:nth-child(even) {
+    background-color: #eef3fa;
+}
+
+tr:hover {
+    background-color: #dce7ff;
+}
+
+
+p {
+    text-align: center;
+    font-size: 1.2em;
+    margin: 10px;
+    font-weight: bold;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    background-color: #213e69;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #16294d;
+}
+
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #213e69;
+    color: #ffffff;
+    margin-top: 40px;
+}

@@ -1,0 +1,158 @@
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #213e69;
+    line-height: 1.6;
+}
+nav {
+    background-color: #213e69;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 60px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+nav .logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffd700;
+}
+
+
+table {
+    width: 100%;
+    background-color: #213e69;
+    color: #ffffff;
+    text-align: center;
+    border-collapse: collapse;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+table td {
+    padding: 15px 0;
+}
+
+table img {
+    border-radius: 10px;
+}
+
+table a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+table a:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+
+h1, h3 {
+    text-align: center;
+    color: #213e69;
+    margin-top: 40px;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+
+form {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #f6f8fc;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #213e69;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d0d7e2;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #213e69;
+    box-shadow: 0 0 5px rgba(33, 62, 105, 0.4);
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+
+button {
+    display: block;
+    margin: 25px auto 0;
+    background-color: #213e69;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1a2e53;
+}
+
+
+@media (max-width: 700px) {
+    form {
+        width: 90%;
+        padding: 25px;
+    }
+
+    table td {
+        display: block;
+        padding: 8px;
+    }
+}
