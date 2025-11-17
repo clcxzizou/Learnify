@@ -5,10 +5,14 @@ body {
     background-color: #ffffff;
     color: #213e69;
     line-height: 1.6;
+    scrollbar-gutter: stable;
 }
 
 
 nav {
+    position:sticky;
+    top:0;
+    z-index: 10000000;
     background-color: #213e69;
     color: #ffffff;
     display: flex;
@@ -19,9 +23,8 @@ nav {
 }
 
 nav .logo img {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
+    width: 150px;
+    height: px;
 }
 
 nav ul {
@@ -120,6 +123,7 @@ a:hover {
     text-decoration: underline;
     color: #162b4a;
 }
+
 
 /* ====== Responsive ====== */
 @media (max-width: 700px) {

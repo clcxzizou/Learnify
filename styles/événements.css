@@ -8,11 +8,15 @@ body {
     background-color: #ffffff;
     color: #213e69;
     line-height: 1.6;
+    scrollbar-gutter: stable;
 }
 
 
 
 nav {
+    position:sticky;
+    top:0;
+    z-index: 10000000;
     background-color: #213e69;
     color: #ffffff;
     display: flex;
@@ -22,10 +26,10 @@ nav {
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
+
 nav .logo img {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
+    width: 150px;
+    height: px;
 }
 
 nav ul {

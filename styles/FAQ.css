@@ -5,8 +5,12 @@ body {
     background-color: #ffffff;
     color: #213e69;
     line-height: 1.6;
+    scrollbar-gutter: stable;;
 }
 nav {
+    position:sticky;
+    top:0;
+    z-index: 10000000;
     background-color: #213e69;
     color: #ffffff;
     display: flex;
@@ -16,10 +20,10 @@ nav {
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
+
 nav .logo img {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
+    width: 150px;
+    height: px;
 }
 
 nav ul {
@@ -70,6 +74,17 @@ table a:hover {
     color: #ffd700;
     text-decoration: underline;
 }
+.faq-section {
+display:flex;
+gap:40px;
+align-items:flex-start;
+padding:60px;
+}
+.faq-left{
+
+flex:1;
+
+}
 
 
 h1, h3 {
@@ -79,23 +94,32 @@ h1, h3 {
 }
 
 h1 {
-    font-size: 2em;
+    font-size: 5em;
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom:40px;
 }
-
-h3 {
-    font-size: 1.2em;
-    font-weight: 500;
-}
-
 
 form {
-    max-width: 600px;
-    margin: 40px auto;
+    max-width:500px;
+    width: 100%;
+    flex-shrink: 0;
     background-color: #f6f8fc;
-    padding: 40px;
+    padding: 30px;
     border-radius: 15px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
+
+h3 {
+    font-size: 2em;
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom:40px;
+    color: rgb(16, 1, 100);
+}
+
+
+
 
 label {
     display: block;
@@ -143,7 +167,16 @@ button {
 button:hover {
     background-color: #1a2e53;
 }
-
+.faq-img{
+width:400px;
+height:auto;
+display: block;
+margin-top:0px;
+}
+h5{
+color:black;
+font-family: 'Segoe UI', Arial, sans-serif;
+}
 
 @media (max-width: 700px) {
     form {

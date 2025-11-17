@@ -1,13 +1,16 @@
-
-
 body {
-    font-family: Arial, sans-serif;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
     background-color: #ffffff;
     color: #213e69;
-    margin: 0;
-    padding: 0;
+    line-height: 1.6;
+    scrollbar-gutter: stable;
+    padding-top:auto;
 }
 nav {
+    position:sticky;
+    top:0;
+    z-index: 10000000;
     background-color: #213e69;
     color: #ffffff;
     display: flex;
@@ -18,9 +21,8 @@ nav {
 }
 
 nav .logo img {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
+    width: 150px;
+    height: px;
 }
 
 nav ul {
@@ -62,9 +64,6 @@ a {
     font-weight: bold;
 }
 
-a:hover {
-    text-decoration: underline;
-}
 
 h1 {
     text-align: center;
@@ -124,4 +123,77 @@ h1 {
 
 .formation p:nth-of-type(2):hover {
     background-color: #162b4a;
+}
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+    gap: 15px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    background-color: #213e69;
+    border-radius: 2px;
+}
+
+.divider span {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #213e69;
+    white-space: nowrap;
+}
+.upcoming-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.upcoming-card {
+    background-color: #f8f9fb;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.upcoming-card:hover {
+    transform: translateY(-3px);
+}
+
+.category {
+    color: #999;
+    font-size: 0.85em;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.upcoming-card h3 {
+    color: #213e69;
+    font-size: 1.15em;
+    margin: 10px 0 15px 0;
+}
+
+.upcoming-card p {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9em;
+    color: #555;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 15px;
 }

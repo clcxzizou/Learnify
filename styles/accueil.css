@@ -1,15 +1,16 @@
-
-
 body {
     margin: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
     background-color: #ffffff;
     color: #213e69;
     line-height: 1.6;
+    scrollbar-gutter: stable;
+    padding-top:auto;
 }
-
-
 nav {
+    position:sticky;
+    top:0;
+    z-index: 10000000;
     background-color: #213e69;
     color: #ffffff;
     display: flex;
@@ -20,9 +21,8 @@ nav {
 }
 
 nav .logo img {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
+    width: 150px;
+    height: px;
 }
 
 nav ul {
@@ -200,8 +200,50 @@ footer .footer-links a {
 footer .footer-links a:hover {
     text-decoration: underline;
 }
+/* ====== ResponsDesi ====== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 10px;
+    }
 
-/* ====== Responsive Design ====== */
-@media
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
 
+    .hero {
+        flex-direction: column;
+        padding: 30px;
+    }
+
+    .hero-text h1 {
+        font-size: 1.5em;
+    }
+
+    .hero-img {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .formation-card {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .formation-card img {
+        width: 100%;
+    }
+
+    .why-us {
+        flex-direction: column;
+    }
+
+    .why-img {
+        width: 100%;
+    }
+}
+html {
+    overflow-y: scroll;
+}
 
