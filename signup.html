@@ -16,20 +16,21 @@
             <p>Create your account to get started</p>
         </div>
 
-        <form class="signup-form" action="">
+        <form class="signup-form" action="./backend/signup.php" method="post">
             <div class="form-group">
                 <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Enter your username" required>
+                <input name="username" type="text" id="username" placeholder="Enter your username" required>
             </div>
+            
 
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" placeholder="Enter your Email" required>
+                <input name="email" type="email" id="email" placeholder="Enter your Email" required>
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter your password" required>
+                <input name="password" type="password" id="password" placeholder="Enter your password" required>
             </div>
 
             <div class="form-group">
