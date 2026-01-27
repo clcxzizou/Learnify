@@ -10,13 +10,12 @@ body {
 
 
 nav {
-    background-color: #213e69;
-    color: #ffffff;
+    background-color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 15px 60px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
 }
 
 nav .logo img {
@@ -34,7 +33,7 @@ nav ul {
 }
 
 nav ul li a {
-    color: #ffffff;
+    color: #213e69;
     text-decoration: none;
     font-weight: 500;
     transition: 0.3s;
