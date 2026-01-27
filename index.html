@@ -1,0 +1,553 @@
+
+<?php
+require 'config.php';
+require 'init.php';
+
+// Vérifier si l'utilisateur est admin
+$stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE id_user = ?');
+$stmt->execute([$_SESSION['id_user']]);
+$user = $stmt->fetch();
+
+// Redirection si pas admin
+if (!$user || $user['role'] !== 'admin') {
+    header('Location: index.php');
+    exit;
+}
+
+// ===== STATISTIQUES DYNAMIQUES =====
+
+// 1. Compter les utilisateurs
+$stmt_users = $pdo->query('SELECT COUNT(*) as total FROM utilisateur');
+$total_users = $stmt_users->fetch()['total'];
+
+// 2. Compter les sessions de formation
+$stmt_sessions = $pdo->query('SELECT COUNT(*) as total FROM session_formation');
+$total_sessions = $stmt_sessions->fetch()['total'];
+
+// 3. Compter les inscriptions
+$stmt_inscriptions = $pdo->query('SELECT COUNT(*) as total FROM inscriptionns');
+$total_inscriptions = $stmt_inscriptions->fetch()['total'];
+
+// 4. Compter les événements
+$stmt_events = $pdo->query('SELECT COUNT(*) as total FROM evenements');
+$total_events = $stmt_events->fetch()['total'];
+
+// ===== STATISTIQUES SUPPLÉMENTAIRES =====
+
+// Utilisateurs par rôle
+$stmt_roles = $pdo->query('SELECT role, COUNT(*) as count FROM utilisateur GROUP BY role');
+$users_by_role = $stmt_roles->fetchAll();
+
+// Dernières inscriptions (5 derniers)
+$stmt_recent = $pdo->query('SELECT nom, prenom, email, date_inscription FROM utilisateur ORDER BY date_inscription DESC LIMIT 5');
+$recent_users = $stmt_recent->fetchAll();
+
+// Sessions les plus populaires
+$stmt_popular = $pdo->query('
+    SELECT 
+        s.titre, 
+        COUNT(i.id_inscription) as inscriptions 
+    FROM session_formation s
+    LEFT JOIN inscriptionns i ON s.id_session = i.id_session 
+    GROUP BY s.id_session 
+    ORDER BY inscriptions DESC 
+    LIMIT 5
+');
+$popular_sessions = $stmt_popular->fetchAll();
+
+// Prochains événements
+$stmt_upcoming_events = $pdo->query('
+    SELECT titre, date_debut, lieu 
+    FROM evenements 
+    WHERE date_debut >= CURDATE() 
+    ORDER BY date_debut ASC 
+    LIMIT 5
+');
+$upcoming_events = $stmt_upcoming_events->fetchAll();
+
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Learnify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== Global ===== */
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display:flex; min-height:100vh; background:#f4f7f9; }
+        
+        /* ===== Sidebar ===== */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #2f3e46 0%, #1a252b 100%);
+            color:white;
+            display:flex;
+            flex-direction:column;
+            padding:0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.1);
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header h2 { 
+            font-size: 26px; 
+            margin-bottom: 5px;
+            color: #52b788;
+            font-weight: 700;
+        }
+        .sidebar-header p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .sidebar ul { list-style:none; padding: 20px 0; }
+        .sidebar ul li { 
+            padding:16px 25px; 
+            cursor:pointer; 
+            transition:0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+        .sidebar ul li i {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+        .sidebar ul li:hover { 
+            background: rgba(82, 183, 136, 0.2);
+            border-left: 4px solid #52b788;
+            padding-left: 21px;
+        }
+        .sidebar ul li.active {
+            background: rgba(82, 183, 136, 0.3);
+            border-left: 4px solid #52b788;
+            padding-left: 21px;
+        }
+        
+        /* ===== Main Content ===== */
+        .main-content { 
+            flex:1; 
+            margin-left: 260px;
+            padding:0; 
+            background: #f4f7f9; 
+        }
+        
+        .navbar {
+            height:75px;
+            background:white;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 35px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom:35px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar h1 {
+            font-size: 26px;
+            color: #2f3e46;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .navbar-user img { 
+            width:48px; 
+            height:48px; 
+            border-radius:50%; 
+            border: 3px solid #52b788;
+            object-fit: cover;
+        }
+        .navbar-user span { 
+            font-weight:600;
+            color: #2f3e46;
+            font-size: 15px;
+        }
+        
+        .content-area {
+            padding: 0 35px 35px 35px;
+        }
+        
+        /* ===== Welcome Banner ===== */
+        .welcome-banner {
+            background: linear-gradient(135deg, #52b788 0%, #2d6a4f 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 20px rgba(82, 183, 136, 0.3);
+        }
+        .welcome-banner h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .welcome-banner p {
+            opacity: 0.95;
+            font-size: 16px;
+        }
+        
+        /* ===== Cards ===== */
+        .cards { 
+            display:grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap:25px; 
+            margin-bottom: 35px;
+        }
+        .card {
+            background:white;
+            padding:28px;
+            border-radius:14px;
+            box-shadow:0 3px 12px rgba(0,0,0,0.08);
+            transition:0.3s;
+            border-left: 5px solid #52b788;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(82, 183, 136, 0.05);
+            border-radius: 0 0 0 100%;
+        }
+        .card:hover { 
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .card-header h3 { 
+            color:#2f3e46;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .card-icon.users { background: #e3f2fd; color: #2196f3; }
+        .card-icon.sessions { background: #f3e5f5; color: #9c27b0; }
+        .card-icon.inscriptions { background: #fff3e0; color: #ff9800; }
+        .card-icon.events { background: #ffebee; color: #f44336; }
+        
+        .card-number {
+            font-size: 40px;
+            font-weight: bold;
+            color: #2f3e46;
+            margin-bottom: 8px;
+        }
+        .card-footer {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* ===== Tables Section ===== */
+        .tables-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+        .table-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        .table-card h3 {
+            margin-bottom: 22px;
+            color: #2f3e46;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .table-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table-card th {
+            background: #f8fafb;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #2f3e46;
+            border-bottom: 2px solid #52b788;
+            font-size: 14px;
+        }
+        .table-card td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 14px;
+        }
+        .table-card tr:hover {
+            background: #f8fafb;
+        }
+        .table-card tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Badge pour événements */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge.upcoming {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .tables-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar-header p,
+            .sidebar ul li span {
+                display: none;
+            }
+            .sidebar-header h2 {
+                font-size: 18px;
+            }
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2>🎓 Learnify</h2>
+        <p>Admin Dashboard</p>
+    </div>
+    <ul>
+        <li class="active"><i class="fas fa-chart-line"></i> <span>Dashboard</span></li>
+        <li><i class="fas fa-users"></i> <span>Utilisateurs</span></li>
+        <li><i class="fas fa-chalkboard-teacher"></i> <span>Sessions</span></li>
+        <li><i class="fas fa-user-graduate"></i> <span>Inscriptions</span></li>
+        <li><i class="fas fa-calendar-alt"></i> <span>Événements</span></li>
+        <li><i class="fas fa-chart-bar"></i> <span>Statistiques</span></li>
+        <li><i class="fas fa-cog"></i> <span>Paramètres</span></li>
+        <li onclick="window.location.href='logout.php'"><i class="fas fa-sign-out-alt"></i> <span>Déconnexion</span></li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+        <div class="navbar-user">
+            <span><?php echo htmlspecialchars($user['nom'] . ' ' . $user['prenom']); ?></span>
+            <img src="uploads/<?php echo !empty($user['photo']) ? htmlspecialchars($user['photo']) : 'default-avatar.png'; ?>" alt="avatar">
+        </div>
+    </div>
+
+    <div class="content-area">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h2>👋 Bienvenue, <?php echo htmlspecialchars($user['nom']); ?> !</h2>
+            <p>Voici un aperçu complet de votre plateforme Learnify</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Utilisateurs</h3>
+                    <div class="card-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="card-number"><?php echo $total_users; ?></div>
+                <div class="card-footer">Total inscrits sur la plateforme</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Sessions</h3>
+                    <div class="card-icon sessions">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                </div>
+                <div class="card-number"><?php echo $total_sessions; ?></div>
+                <div class="card-footer">Sessions de formation actives</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Inscriptions</h3>
+                    <div class="card-icon inscriptions">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+                <div class="card-number"><?php echo $total_inscriptions; ?></div>
+                <div class="card-footer">Inscriptions aux sessions</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Événements</h3>
+                    <div class="card-icon events">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <div class="card-number"><?php echo $total_events; ?></div>
+                <div class="card-footer">Événements planifiés</div>
+            </div>
+        </div>
+
+        <!-- Tables Section -->
+        <div class="tables-section">
+            <!-- Dernières inscriptions -->
+            <div class="table-card">
+                <h3><i class="fas fa-user-plus"></i> Derniers utilisateurs inscrits</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom Complet</th>
+                            <th>Email</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if(count($recent_users) > 0): ?>
+                            <?php foreach($recent_users as $u): ?>
+                            <tr>
+                                <td><strong><?php echo htmlspecialchars($u['nom'] . ' ' . $u['prenom']); ?></strong></td>
+                                <td><?php echo htmlspecialchars($u['email']); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($u['date_inscription'])); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="3" style="text-align:center; color:#999;">Aucun utilisateur récent</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sessions populaires -->
+            <div class="table-card">
+                <h3><i class="fas fa-fire"></i> Sessions les plus populaires</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Titre de la session</th>
+                            <th style="text-align:center;">Inscrits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if(count($popular_sessions) > 0): ?>
+                            <?php foreach($popular_sessions as $s): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($s['titre']); ?></td>
+                                <td style="text-align:center;"><strong style="color:#52b788; font-size:16px;"><?php echo $s['inscriptions']; ?></strong></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="2" style="text-align:center; color:#999;">Aucune session disponible</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Prochains événements -->
+            <div class="table-card">
+                <h3><i class="fas fa-calendar-check"></i> Prochains événements</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Événement</th>
+                            <th>Date</th>
+                            <th>Lieu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if(count($upcoming_events) > 0): ?>
+                            <?php foreach($upcoming_events as $e): ?>
+                            <tr>
+                                <td><strong><?php echo htmlspecialchars($e['titre']); ?></strong></td>
+                                <td><?php echo date('d/m/Y', strtotime($e['date_debut'])); ?></td>
+                                <td><?php echo htmlspecialchars($e['lieu']); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="3" style="text-align:center; color:#999;">Aucun événement à venir</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Répartition par rôle -->
+            <div class="table-card">
+                <h3><i class="fas fa-user-tag"></i> Répartition des utilisateurs</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rôle</th>
+                            <th style="text-align:center;">Nombre</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if(count($users_by_role) > 0): ?>
+                            <?php foreach($users_by_role as $r): ?>
+                            <tr>
+                                <td><strong><?php echo ucfirst(htmlspecialchars($r['role'])); ?></strong></td>
+                                <td style="text-align:center;"><strong style="color:#52b788; font-size:16px;"><?php echo $r['count']; ?></strong></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="2" style="text-align:center; color:#999;">Aucune donnée</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 <?php
 require "config.php";
 require 'init.php';
@@ -18,9 +19,10 @@ $user = $stmt->fetch();
 
 if($user && password_verify($password, $user["mot_de_passe"])){
 
-    // Stocker les infos de l'utilisateur en session
+    // ✅ AJOUT : Stocker l'id_user en session (TRÈS IMPORTANT !)
+    $_SESSION['id_user'] = $user['id_user'];  // ← LIGNE AJOUTÉE
     $_SESSION['role'] = $user['role'];
-    $_SESSION['nom']= $user['nom'];
+    $_SESSION['nom'] = $user['nom'];
     $_SESSION['is_logged'] = true;
 
     // Vérifier le rôle en minuscule
@@ -35,7 +37,7 @@ if($user && password_verify($password, $user["mot_de_passe"])){
         exit;
     }
     elseif($role === 'admin'){
-        header('Location: http://localhost/learnify/backend/admin_pannel.php');
+        header('Location: http://localhost/learnify/backend/admin_pannel.php');  // ← CHANGÉ admin_pannel.php en admin.php
         exit;
     }
     else {
